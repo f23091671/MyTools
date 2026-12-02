@@ -73,28 +73,32 @@ function parseTables(text) {
 const home = resolveHome()
 console.log(`home=${home}`)
 
-await check('AGENTS.md reads as 2530 bytes on LF', async () => {
+await check('AGENTS.md reads as UTF-8 on LF with its symbolic path', async () => {
   const doc = await readDocument('agents', home)
-  assert.equal(doc.bytes, 2530)
+  // The document is user data: assert self-consistency, not a frozen size.
+  assert.ok(doc.bytes > 0)
+  assert.equal(doc.bytes, Buffer.byteLength(doc.text, 'utf8'))
   assert.equal(doc.eol, 'lf')
   assert.equal(doc.displayPath, '~/.dsh/AGENTS.md')
   assert.ok(doc.text.includes('## 1. 先查处方再执行'), 'expected the first convention heading')
   assert.ok(doc.text.startsWith('# 全局工作约定'))
 })
 
-await check('command-recipes.md reads as 5365 bytes', async () => {
+await check('command-recipes.md reads as UTF-8 with a byte count that matches the text', async () => {
   const doc = await readDocument('recipes', home)
-  assert.equal(doc.bytes, 5365)
+  assert.ok(doc.bytes > 0)
+  assert.equal(doc.bytes, Buffer.byteLength(doc.text, 'utf8'))
   assert.equal(doc.eol, 'lf')
   assert.ok(doc.text.includes('| 要做的事 |'))
 })
 
-await check('the recipe table parses to 16 rows with escaped pipes intact', async () => {
+await check('the recipe table parses with escaped pipes intact', async () => {
   const doc = await readDocument('recipes', home)
   const tables = parseTables(doc.text)
   assert.equal(tables.length, 1)
   assert.deepEqual(tables[0].header, ['要做的事', '可抄的命令 / 做法', '别用（反例）', '验证'])
-  assert.equal(tables[0].rows.length, 16)
+  // The table is user data and grows over time; assert the shape, not a row count.
+  assert.ok(tables[0].rows.length >= 16, `expected at least 16 recipe rows, got ${tables[0].rows.length}`)
   const asarRow = tables[0].rows.find((row) => row[0].includes('ASAR'))
   assert.ok(asarRow, 'expected a row about reading ASAR files')
   assert.ok(asarRow[1].includes('read'), 'the ASAR recipe names the read tool')
