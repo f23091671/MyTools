@@ -4,6 +4,11 @@
   "private": true,
   "type": "module",
   "description": "Conventions tab in the Plugins page: read ~/.dsh/AGENTS.md and browse command-recipe tables with filtering and one-click copy.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/f23091671/MyTools.git",
+    "directory": "dsh-agents-tab"
+  },
   "exports": {
     ".": "./index.js",
     "./typert": "./typert.js",
