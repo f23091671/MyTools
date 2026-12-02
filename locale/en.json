@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Conventions",
+    "description": "Adds a Conventions tab to the Plugins page: reads ~/.dsh/AGENTS.md in full and renders the recipe table from ~/.dsh/command-recipes.md with keyword filtering, match highlighting, and per-row command copy. It writes nothing and uploads no file content."
+  }
+}

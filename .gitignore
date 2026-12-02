@@ -1,0 +1,9 @@
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Local development notes: contain machine-specific absolute paths and are not
+# part of the plugin contract.
+BRIEF.md
+PLAN.md

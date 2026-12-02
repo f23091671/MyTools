@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Conventions">
+  <rect x="7.5" y="5.5" width="19" height="25" rx="2.6" fill="none" stroke="#3b73c9" stroke-width="1.9"/>
+  <line x1="11.5" y1="12" x2="22.5" y2="12" stroke="#3b73c9" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="11.5" y1="16.5" x2="22.5" y2="16.5" stroke="#3b73c9" stroke-width="1.7" stroke-linecap="round"/>
+  <line x1="11.5" y1="21" x2="18.5" y2="21" stroke="#3b73c9" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M20.5 26.2 L23.4 29 L30 22.4" fill="none" stroke="#2f9e6b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
